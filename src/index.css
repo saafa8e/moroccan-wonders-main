@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Moroccan-inspired Design System */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Moroccan color palette */
+    --background: 35 30% 96%;
+    --foreground: 20 25% 15%;
+
+    --card: 35 25% 98%;
+    --card-foreground: 20 25% 15%;
+
+    --popover: 35 25% 98%;
+    --popover-foreground: 20 25% 15%;
+
+    /* Terracotta - Primary */
+    --primary: 15 65% 50%;
+    --primary-foreground: 35 30% 98%;
+
+    /* Sand - Secondary */
+    --secondary: 35 35% 88%;
+    --secondary-foreground: 20 25% 20%;
+
+    /* Muted Sand */
+    --muted: 35 20% 92%;
+    --muted-foreground: 20 15% 45%;
+
+    /* Teal - Accent */
+    --accent: 175 55% 35%;
+    --accent-foreground: 35 30% 98%;
+
+    /* Gold */
+    --gold: 42 85% 55%;
+    --gold-foreground: 20 25% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 25% 82%;
+    --input: 35 25% 85%;
+    --ring: 15 65% 50%;
+
+    --radius: 0.75rem;
+
+    /* Moroccan-specific tokens */
+    --moroccan-teal: 175 55% 35%;
+    --moroccan-terracotta: 15 65% 50%;
+    --moroccan-gold: 42 85% 55%;
+    --moroccan-sand: 35 35% 88%;
+    --moroccan-deep-blue: 220 65% 25%;
+    --moroccan-olive: 85 30% 40%;
+    
+    /* Gradients */
+    --gradient-moroccan: linear-gradient(135deg, hsl(15 65% 50%) 0%, hsl(42 85% 55%) 100%);
+    --gradient-teal: linear-gradient(135deg, hsl(175 55% 35%) 0%, hsl(175 55% 45%) 100%);
+    --gradient-sand: linear-gradient(180deg, hsl(35 30% 96%) 0%, hsl(35 35% 88%) 100%);
+
+    /* Shadows */
+    --shadow-moroccan: 0 4px 20px -4px hsla(15, 65%, 50%, 0.25);
+    --shadow-card: 0 2px 12px -2px hsla(20, 25%, 15%, 0.08);
+    --shadow-elevated: 0 8px 30px -8px hsla(20, 25%, 15%, 0.15);
+
+    /* Sidebar */
+    --sidebar-background: 35 25% 98%;
+    --sidebar-foreground: 20 25% 15%;
+    --sidebar-primary: 15 65% 50%;
+    --sidebar-primary-foreground: 35 30% 98%;
+    --sidebar-accent: 175 55% 35%;
+    --sidebar-accent-foreground: 35 30% 98%;
+    --sidebar-border: 35 25% 82%;
+    --sidebar-ring: 15 65% 50%;
+  }
+
+  .dark {
+    --background: 20 25% 10%;
+    --foreground: 35 30% 96%;
+
+    --card: 20 25% 14%;
+    --card-foreground: 35 30% 96%;
+
+    --popover: 20 25% 14%;
+    --popover-foreground: 35 30% 96%;
+
+    --primary: 15 65% 55%;
+    --primary-foreground: 20 25% 10%;
+
+    --secondary: 20 20% 20%;
+    --secondary-foreground: 35 30% 96%;
+
+    --muted: 20 20% 18%;
+    --muted-foreground: 35 20% 60%;
+
+    --accent: 175 55% 40%;
+    --accent-foreground: 20 25% 10%;
+
+    --gold: 42 85% 55%;
+    --gold-foreground: 20 25% 10%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 20 20% 22%;
+    --input: 20 20% 22%;
+    --ring: 15 65% 55%;
+
+    --sidebar-background: 20 25% 12%;
+    --sidebar-foreground: 35 30% 96%;
+    --sidebar-primary: 15 65% 55%;
+    --sidebar-primary-foreground: 20 25% 10%;
+    --sidebar-accent: 175 55% 40%;
+    --sidebar-accent-foreground: 20 25% 10%;
+    --sidebar-border: 20 20% 22%;
+    --sidebar-ring: 15 65% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Amiri', serif;
+  }
+}
+
+@layer components {
+  .moroccan-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a574' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .moroccan-border {
+    border: 2px solid transparent;
+    background: linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+                linear-gradient(135deg, hsl(var(--primary)), hsl(var(--gold)), hsl(var(--accent))) border-box;
+  }
+
+  .text-gradient-moroccan {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--gold)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-moroccan {
+    @apply relative overflow-hidden transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--moroccan-terracotta)) 100%);
+  }
+
+  .btn-moroccan:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-moroccan);
+  }
+
+  .card-moroccan {
+    @apply relative overflow-hidden rounded-xl;
+    background: hsl(var(--card));
+    box-shadow: var(--shadow-card);
+    transition: all 0.3s ease;
+  }
+
+  .card-moroccan:hover {
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-4px);
+  }
+
+  .zellige-decoration {
+    position: relative;
+  }
+
+  .zellige-decoration::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, 
+      hsl(var(--primary)) 0%, 
+      hsl(var(--gold)) 25%, 
+      hsl(var(--accent)) 50%, 
+      hsl(var(--gold)) 75%, 
+      hsl(var(--primary)) 100%
+    );
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+}
